@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RANGKAARII JAMMU | Elegance in Every Thread</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons (Phosphor Icons for a clean, modern look) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header" id="header">
+        <div class="header-left">
+            <button id="menu-toggle" class="icon-btn" aria-label="Menu">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+
+        <div class="header-center">
+            <a href="#" class="brand-logo">RANGKAARII</a>
+        </div>
+
+        <div class="header-right">
+            <button class="icon-btn search-btn" aria-label="Search"><i class="ph ph-magnifying-glass"></i></button>
+            <button class="icon-btn wishlist-btn" aria-label="Wishlist"><i class="ph ph-heart"></i></button>
+            <button class="icon-btn cart-btn" id="cart-toggle" aria-label="Cart">
+                <i class="ph ph-shopping-bag"></i>
+                <span id="cart-count" class="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay" class="overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button id="close-menu" class="close-btn" aria-label="Close Menu">&times;</button>
+        </div>
+        <div class="sidebar-content">
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#shop">Shop All</a></li>
+                <li><a href="#new-arrivals">New Arrivals</a></li>
+                <li><a href="#sarees">Sarees</a></li>
+                <li><a href="#suits">Designer Suits</a></li>
+                <li><a href="#kurtis">Kurtis</a></li>
+                <li><a href="#active">Active Ethnic Wear</a></li>
+                <li><a href="#festive">Festive Collection</a></li>
+                <li><a href="#sale" class="highlight">Sale</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#track">Track Order</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Bag</h3>
+            <button id="close-cart" class="close-btn" aria-label="Close Cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be injected here -->
+            <div class="empty-cart-msg">Your cart is empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+                <div class="summary-row"><span>Delivery</span><span id="cart-delivery">Calculated at checkout</span>
+                </div>
+                <div class="summary-row total"><span>Total</span><span id="cart-total">₹0</span></div>
+            </div>
+            <button id="checkout-btn" class="btn btn-primary btn-block">Proceed to Checkout</button>
+            <button id="continue-shopping" class="btn btn-secondary btn-block">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-bg" id="hero-bg"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content" data-aos="zoom-in" data-aos-duration="1200">
+                <h1 class="hero-title fade-in">Elegance Meets <br>Strength</h1>
+                <p class="hero-subtitle fade-in-delay">Exclusive Women’s Fashion in Jammu</p>
+                <div class="hero-buttons fade-in-delay-2">
+                    <a href="#shop" class="btn btn-primary">Shop Now</a>
+                    <a href="#collections" class="btn btn-outline">Explore Collection</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories-section section-padding" id="collections">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-up">Shop by Category</h2>
+                <div class="categories-grid">
+                    <div class="category-card" onclick="filterProducts('Sarees')">
+                        <div class="cat-img placeholder-bg"></div>
+                        <h3>Sarees</h3>
+                    </div>
+                    <div class="category-card" onclick="filterProducts('Party Wear')">
+                        <div class="cat-img placeholder-bg"></div>
+                        <h3>Party Wear</h3>
+                    </div>
+                    <div class="category-card" onclick="filterProducts('Designer Suits')">
+                        <div class="cat-img placeholder-bg"></div>
+                        <h3>Designer Suits</h3>
+                    </div>
+                    <div class="category-card" onclick="filterProducts('Kurtis')">
+                        <div class="cat-img placeholder-bg"></div>
+                        <h3>Kurtis</h3>
+                    </div>
+                    <div class="category-card" onclick="filterProducts('Festive Collection')">
+                        <div class="cat-img placeholder-bg"></div>
+                        <h3>Festive Collection</h3>
+                    </div>
+                    <div class="category-card" onclick="filterProducts('Active Wear')" data-aos="fade-up"
+                        data-aos-delay="200">
+                        <div class="cat-img placeholder-bg"></div>
+                        <h3>Active Wear</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deal of the Day Banner -->
+        <section class="deal-banner section-padding" data-aos="fade-up">
+            <div class="container deal-container">
+                <div class="deal-content text-center">
+                    <span class="deal-tag">Limited Time Offer</span>
+                    <h2 class="deal-title">The Royal Wedding Collection</h2>
+                    <p class="deal-desc">Experience the grandeur of handwoven silk. Flat 30% Off on our exclusive bridal
+                        range.</p>
+                    <div class="countdown-timer">
+                        <div><span>02</span>Days</div>
+                        <div><span>14</span>Hours</div>
+                        <div><span>45</span>Mins</div>
+                    </div>
+                    <a href="#shop" class="btn btn-light pulse-btn">Shop The Collection</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="featured-products section-padding" id="shop">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-up">Featured Collection</h2>
+                <div class="products-grid" id="featured-products">
+                    <!-- Products will be injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="about-section section-padding" id="about">
+            <div class="container">
+                <div class="about-wrapper">
+                    <div class="about-img-col" data-aos="fade-right">
+                        <div class="about-img-frame">
+                            <img src="https://images.unsplash.com/photo-1583391733958-e04e97669d09?q=80&w=1974&auto=format&fit=crop"
+                                alt="Rangkaarii Founder/Store" class="about-img">
+                            <div class="exp-badge">
+                                <span class="years">15+</span>
+                                <span class="text">Years of<br>Excellence</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-text-col" data-aos="fade-left">
+                        <h4 class="sub-heading">Our Story</h4>
+                        <h2 class="section-title">Weaving Traditions into Modern Elegance</h2>
+                        <p class="mb-20">At <strong>Rangkaarii Jammu</strong>, we believe that every piece of fabric
+                            tells a story. Founded with a passion for preserving the rich heritage of Indian
+                            craftsmanship, we verify every thread to ensure it meets our standards of luxury and
+                            durability.</p>
+                        <p class="mb-30">Located in the heart of Jammu, we bring you an exclusive curation of Banarasi
+                            Silks, Chikankari masterpieces, and contemporary fusion wear that celebrates the woman of
+                            today.</p>
+
+                        <div class="about-highlights">
+                            <div class="highlight-item">
+                                <i class="ph ph-check-circle"></i> <span>Authentic Handlooms</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="ph ph-check-circle"></i> <span>Custom Tailoring</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="ph ph-check-circle"></i> <span>Worldwide Shipping</span>
+                            </div>
+                        </div>
+
+                        <a href="#contact" class="btn btn-primary mt-30">Visit Our Store</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="features-section section-padding bg-light">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-item" data-aos="fade-up" data-aos-delay="0">
+                        <i class="ph ph-medal"></i>
+                        <h3>Premium Quality</h3>
+                        <p>Finest fabrics chosen for you.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="ph ph-sparkle"></i>
+                        <h3>Exclusive Designs</h3>
+                        <p>Unique styles you won't find anywhere else.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="ph ph-truck"></i>
+                        <h3>Fast Delivery</h3>
+                        <p>Express shipping across Jammu.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="ph ph-arrow-counter-clockwise"></i>
+                        <h3>7-Day Returns</h3>
+                        <p>Shop with confidence.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Reviews -->
+        <section class="reviews-section section-padding">
+            <div class="container">
+                <h2 class="section-title text-center" data-aos="fade-up">Loved by Women in Jammu</h2>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">"Absolutely in love with the saree I bought. The fabric is so rich and
+                            the embroidery is exquisite. Highly recommend Rangkaarii!"</p>
+                        <h4 class="customer-name">- Priya Sharma</h4>
+                    </div>
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">"The fit of the designer suit was perfect. It felt custom made. Finally a
+                            premium brand in Jammu!"</p>
+                        <h4 class="customer-name">- Anjali Verma</h4>
+                    </div>
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">"Fast delivery and beautiful packaging. The dress looks even better than
+                            the photos."</p>
+                        <h4 class="customer-name">- Simran Kaur</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3 class="footer-brand">RANGKAARII</h3>
+                    <p class="footer-tagline">"Style That Moves With You."</p>
+                    <address>
+                        Near Gopinath Ashram,<br>
+                        Manorama Vihar, Udheywala,<br>
+                        Jammu, J&K 180002
+                    </address>
+                    <p class="phone"><a href="tel:+918716000023">+91 87160 00023</a></p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#track">Track Order</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+                        <a href="#" aria-label="Google Reviews"><i class="ph ph-google-logo"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Rangkaarii Jammu. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content checkout-content">
+            <span class="close-modal checkout-close">&times;</span>
+            <div class="checkout-header">
+                <h2>Checkout</h2>
+            </div>
+            <div class="checkout-body">
+                <div class="checkout-form">
+                    <h3>Shipping Details</h3>
+                    <form id="checkout-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" value="Jammu" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="pincode">Pincode</label>
+                                <input type="text" id="pincode" required>
+                            </div>
+                        </div>
+
+                        <h3>Payment Method</h3>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="cod" checked>
+                                <span>Cash on Delivery</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="upi">
+                                <span>UPI (Demo)</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="checkout-summary">
+                    <h3>Order Summary</h3>
+                    <div id="checkout-items-summary">
+                        <!-- Items summary -->
+                    </div>
+                    <div class="summary-totals">
+                        <div class="summary-row"><span>Subtotal</span><span id="chk-subtotal">₹0</span></div>
+                        <div class="summary-row"><span>GST (12%)</span><span id="chk-gst">₹0</span></div>
+                        <div class="summary-row"><span>Shipping</span><span id="chk-shipping">₹0</span></div>
+                        <hr>
+                        <div class="summary-row total"><span>Total Amount</span><span id="chk-total">₹0</span></div>
+                    </div>
+                    <button type="submit" form="checkout-form" class="btn btn-primary btn-block">Place Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content success-content text-center">
+            <div class="success-icon"><i class="ph ph-check-circle"></i></div>
+            <h2>Order Placed!</h2>
+            <p>Thank you for shopping with <strong>RANGKAARII</strong>.</p>
+            <p>Your order ID is <span id="order-id">#12345</span>.</p>
+            <button class="btn btn-primary" id="close-success">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- AOS Animation Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic'
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>
